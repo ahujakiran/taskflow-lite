@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Lite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/utilities.css">
+</head>
+<body>
+  <div class="app-wrapper" role="application" aria-label="TaskFlow Lite task manager">
+    <header class="app-header">
+      <div class="header-row">
+        <div>
+          <h1 class="app-title">Task<span>Flow</span> Lite</h1>
+          <p class="app-tagline">Your client-side task management solution</p>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">Light Mode</button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Task statistics">
+      <article class="stat">
+        <span id="total-count">0</span>
+        <label>Total</label>
+      </article>
+      <article class="stat">
+        <span id="active-count">0</span>
+        <label>Active</label>
+      </article>
+      <article class="stat">
+        <span id="completed-count">0</span>
+        <label>Done</label>
+      </article>
+    </section>
+
+    <form id="task-form" class="task-form" novalidate>
+      <div class="input-group">
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          maxlength="100"
+          autocomplete="off"
+          placeholder="What needs to be done?"
+          aria-describedby="error-msg"
+        >
+        <button id="add-btn" class="add-btn" type="submit">Add Task</button>
+      </div>
+      <p id="error-msg" class="error-msg hidden" role="alert" aria-live="assertive"></p>
+    </form>
+
+    <nav class="filter-tabs" aria-label="Task filters">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </nav>
+
+    <ul id="task-list" class="task-list" aria-live="polite" aria-label="Task list"></ul>
+
+    <footer class="app-footer">
+      <button id="clear-completed" class="clear-btn" type="button">Clear Completed</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
